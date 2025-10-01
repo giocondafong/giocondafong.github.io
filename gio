@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+<head>
+  <!--
+    Personal site for an ISU student.
+    Unofficial: No logos. Colors inspired only.
+    To enable CV button: place a file named exactly "cv.pdf" at repo root.
+    To show profile photo: place "profile.jpg" at repo root (or update JS to your file name).
+  -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gioconda Karely Lomelí Fong — ISU MSS</title>
+  <meta name="description" content="Portafolio de Gioconda Karely Lomelí Fong — MSS en ISU. Marketing y Ciencia de Datos para innovación espacial y sostenible.">
+  <meta name="author" content="Gioconda Karely Lomelí Fong">
+  <meta property="og:title" content="Gioconda Karely Lomelí Fong — ISU MSS">
+  <meta property="og:description" content="Marketing y Ciencia de Datos para innovación espacial y sostenible. Unofficial student page.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:url" content="https://your-github-pages-url.example">
+  <meta property="og:image" content="profile.jpg">
+
+  <!-- Bootstrap 5 and Icons (jsDelivr) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-random" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    :root{
+      --isu-blue:#0b3d91;
+      --isu-gold:#f0b429;
+      --isu-ink:#0d1b2a;
+      --isu-sky:#e6f1ff;
+      --radius:16px;
+    }
+    html,body{scroll-behavior:smooth;}
+    body{
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", Arial, system-ui, "Apple Color Emoji", "Segoe UI Emoji";
+      background-color: var(--isu-sky);
+    }
+    [data-bs-theme="dark"] body, [data-bs-theme="dark"]{
+      background-color:#0b1220;
+    }
+    .skip-link{
+      position:absolute;left:-999px;top:0;background:#000;color:#fff;padding:.5rem;z-index:1000;
+    }
+    .skip-link:focus{left:.5rem;top:.5rem;border-radius:.5rem;}
+    .navbar{
+      --bs-navbar-brand-color: var(--isu-blue);
+      --bs-navbar-active-color: var(--isu-blue);
+      backdrop-filter:saturate(120%) blur(6px);
+    }
+    header.hero{
+      background: linear-gradient(135deg, var(--isu-blue) 0%, #1349b7 50%, #1a5fe0 100%);
+      color:#fff;
+    }
+    .hero .btn-outline-light{
+      border-color:#fff;
+    }
+    .badge-isu{background-color:var(--isu-blue);color:#fff;}
+    .text-ink{color:var(--isu-ink)!important;}
+    .card{
+      border:none;border-radius:var(--radius);
+      box-shadow:0 8px 24px rgba(0,0,0,.08);
+    }
+    .timeline{
+      border-left:3px solid var(--isu-blue);padding-left:1rem;margin-left:.25rem;
+    }
+    .timeline .item{
+      position:relative;margin-bottom:1.25rem;
+    }
+    .timeline .item::before{
+      content:"";position:absolute;left:-1.1rem;top:.2rem;width:.8rem;height:.8rem;border-radius:50%;
+      background:var(--isu-gold);box-shadow:0 0 0 3px rgba(0,0,0,.05);
+    }
+    .btn-gold{background:var(--isu-gold);border:none;color:#111;}
+    .btn-gold:hover{filter:brightness(.95);}
+    .section-title .bi{vertical-align:-.125em;margin-right:.25rem;color:var(--isu-blue);}
+    .tools-list .badge{margin:.2rem .2rem;}
+    .avatar{
+      width:140px;height:140px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.7);
+      box-shadow:0 6px 20px rgba(0,0,0,.15);
+    }
+    .note{font-size:.95rem;opacity:.85;}
+    footer{
+      border-top:1px solid rgba(0,0,0,.1);
+    }
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      html,body{scroll-behavior:auto;}
+      *{animation:none!important;transition:none!important;}
+    }
+  </style>
+
+  <!-- JSON-LD Person -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Person",
+    "name":"Gioconda Karely Lomelí Fong",
+    "email":"mailto:glomelifong@gmail.com",
+    "affiliation":{
+      "@type":"CollegeOrUniversity",
+      "name":"International Space University"
+    },
+    "sameAs":[
+      "https://www.linkedin.com/in/gioconda-lomeli",
+      "https://www.behance.net/GiocondaLomeli",
+      "https://github.com/giocondafong"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <!-- Sticky Navbar -->
+  <nav class="navbar navbar-expand-lg bg-body-tertiary sticky-top" aria-label="Navegación principal">
+    <div class="container">
+      <a class="navbar-brand fw-semibold" href="#top" aria-label="Inicio">
+        <i class="bi bi-rocket-takeoff-fill me-1"></i>G. K. Lomelí Fong
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" aria-controls="navMain" aria-expanded="false" aria-label="Alternar navegación">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#about">Sobre mí</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Proyectos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#experience">Experiencia</a></li>
+          <li class="nav-item"><a class="nav-link" href="#cv">CV</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contacto</a></li>
+        </ul>
+        <div class="ms-lg-3 d-flex align-items-center gap-2">
+          <button id="themeToggle" class="btn btn-sm btn-outline-secondary" type="button" aria-label="Cambiar tema">
+            <i class="bi bi-moon-stars"></i> <span class="d-none d-sm-inline">Tema</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header id="top" class="hero py-5">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-md-8">
+          <h1 class="display-5 fw-bold">Gioconda Karely Lomelí Fong</h1>
+          <p class="lead mb-3">Marketing + Ciencia de Datos para innovación espacial y sostenible.</p>
+          <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-light" href="#projects"><i class="bi bi-kanban"></i> Proyectos</a>
+            <a class="btn btn-outline-light" href="#cv"><i class="bi bi-file-earmark-text"></i> CV</a>
+            <a class="btn btn-outline-light" href="#contact"><i class="bi bi-envelope"></i> Contacto</a>
+          </div>
+          <p class="mt-3 small mb-0">
+            Unofficial student page. “International Space University” named here for study use only.
+          </p>
+        </div>
+        <div class="col-md-4 text-center">
+          <img id="avatar" src="profile.jpg" alt="Foto de perfil de Gioconda Karely Lomelí Fong" class="avatar" onerror="this.style.display='none';document.getElementById('avatarNote').hidden=false;">
+          <p id="avatarNote" class="note mt-2" hidden>
+            Añade <code>profile.jpg</code> en la raíz del repositorio para mostrar la foto.
+          </p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- About -->
+    <section id="about" class="py-5">
+      <div class="container">
+        <h2 class="section-title h3 mb-4"><i class="bi bi-person-circle"></i> Sobre mí</h2>
+        <div class="row g-4">
+          <div class="col-lg-8">
+            <p class="mb-3">
+              Estudiante de <strong>MSS 2025–2026</strong> en ISU. Vivo en <strong>Strasburgo, Francia</strong>.
+              Me enfoco en tender puentes entre ciencia, industria y sociedad.
+            </p>
+            <div class="row">
+              <div class="col-md-6">
+                <h3 class="h6 text-ink">Enfoque</h3>
+                <ul class="mb-3">
+                  <li>Innovación abierta</li>
+                  <li>Ciencia de datos</li>
+                  <li>Sostenibilidad</li>
+                  <li>Emprendimiento</li>
+                  <li>Marketing de crecimiento</li>
+                </ul>
+              </div>
+              <div class="col-md-6">
+                <h3 class="h6 text-ink">Idiomas</h3>
+                <ul class="mb-3">
+                  <li>Español (nativo)</li>
+                  <li>Inglés (C1)</li>
+                  <li>Francés (A2)</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <h3 class="h6 text-ink">Herramientas</h3>
+            <div class="tools-list">
+              <span class="badge rounded-pill text-bg-light border">Python</span>
+              <span class="badge rounded-pill text-bg-light border">SQL</span>
+              <span class="badge rounded-pill text-bg-light border">GitHub</span>
+              <span class="badge rounded-pill text-bg-light border">GA4</span>
+              <span class="badge rounded-pill text-bg-light border">Looker Studio</span>
+              <span class="badge rounded-pill text-bg-light border">Figma</span>
+              <span class="badge rounded-pill text-bg-light border">Notion</span>
+              <span class="badge rounded-pill text-bg-light border">Zapier</span>
+              <span class="badge rounded-pill text-bg-light border">Excel/Sheets</span>
+              <span class="badge rounded-pill text-bg-light border">Power BI</span>
+            </div>
+            <h3 class="h6 text-ink mt-4">Intereses</h3>
+            <ul class="mb-0">
+              <li>Espacio y sociedad</li>
+              <li>Ciencia y arte</li>
+              <li>Diseño de productos</li>
+              <li>Educación STEM</li>
+              <li>Flag football</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="py-5 bg-body-tertiary">
+      <div class="container">
+        <h2 class="section-title h3 mb-4"><i class="bi bi-kanban"></i> Proyectos</h2>
+        <div class="row g-4">
+          <!-- Project 1: VIOKO -->
+          <div class="col-md-6 col-lg-4">
+            <article class="card h-100">
+              <div class="card-body d-flex flex-column">
+                <h3 class="h5">VIOKO — Colaboración ciencia-industria</h3>
+                <p class="mb-2">Conecto empresas, startups y científicos para resolver retos de sostenibilidad con IA y datos.</p>
+                <ul class="small">
+                  <li>Dato: perfiles verificados + matriz de retos/competencias</li>
+                  <li>Método: matching inteligente y gestión de proyectos</li>
+                  <li>Resultado: +12 conexiones válidas; 3 proyectos en exploración</li>
+                </ul>
+                <div class="mt-auto d-flex gap-2">
+                  <a class="btn btn-sm btn-outline-secondary d-none" data-demo href="#" aria-label="Demo VIOKO">Demo</a>
+                  <a class="btn btn-sm btn-outline-secondary d-none" data-code href="#" aria-label="Código VIOKO">Código</a>
+                </div>
+              </div>
+            </article>
+          </div>
+          <!-- Project 2: BLAU -->
+          <div class="col-md-6 col-lg-4">
+            <article class="card h-100">
+              <div class="card-body d-flex flex-column">
+                <h3 class="h5">BLAU — Gestión de residuos</h3>
+                <p class="mb-2">Lideré marketing y crecimiento para una solución de trazabilidad y analítica de residuos.</p>
+                <ul class="small">
+                  <li>Dato: CRM, GA4/Looker, campañas multicanal</li>
+                  <li>Método: funnel full-stack, ABM y PR técnico</li>
+                  <li>Resultado: +40% conversión; −25% CAC; leads mensuales en alza</li>
+                </ul>
+                <div class="mt-auto d-flex gap-2">
+                  <a class="btn btn-sm btn-outline-secondary" data-demo href="https://www.blaucorp.com/" target="_blank" rel="noopener">Demo</a>
+                  <a class="btn btn-sm btn-outline-secondary d-none" data-code href="#" aria-label="Código BLAU">Código</a>
+                </div>
+              </div>
+            </article>
+          </div>
+          <!-- Project 3: Erdinger Dunkel -->
+          <div class="col-md-6 col-lg-4">
+            <article class="card h-100">
+              <div class="card-body d-flex flex-column">
+                <h3 class="h5">Erdinger Dunkel — Lanzamiento México (360)</h3>
+                <p class="mb-2">Campaña “Color Dunkel, Sabor Dunkel” de introducción nacional con digital y eventos.</p>
+                <ul class="small">
+                  <li>Dato: investigación de consumidor + social listening</li>
+                  <li>Método: plan 360 (digital, eventos, sampling, KOLs)</li>
+                  <li>Resultado: alza en awareness y ventas en plazas piloto</li>
+                </ul>
+                <div class="mt-auto d-flex gap-2">
+                  <a class="btn btn-sm btn-outline-secondary" data-demo href="https://www.behance.net/gallery/168685419/Color-Dunkel-Sabor-Dunkel" target="_blank" rel="noopener">Caso</a>
+                  <a class="btn btn-sm btn-outline-secondary d-none" data-code href="#" aria-label="Código Erdinger">Código</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" class="py-5">
+      <div class="container">
+        <h2 class="section-title h3 mb-4"><i class="bi bi-clock-history"></i> Experiencia</h2>
+        <div class="timeline">
+          <div class="item">
+            <h3 class="h6 mb-1">Fundadora &amp; CEO — VIOKO <span class="text-muted">| 2023–Actualidad</span></h3>
+            <p class="mb-0 small">Plataforma que conecta empresas, científicos y startups para soluciones sostenibles.</p>
+          </div>
+          <div class="item">
+            <h3 class="h6 mb-1">Co-Founder &amp; Directora de Marketing — BLAU Corp <span class="text-muted">| 2020–2023</span></h3>
+            <p class="mb-0 small">Estrategia de marketing, branding e innovación; desarrollo de alianzas clave.</p>
+          </div>
+          <div class="item">
+            <h3 class="h6 mb-1">Head of Growth Marketing — Insight Marketing <span class="text-muted">| 2018–2020</span></h3>
+            <p class="mb-0 small">Estrategias 360 y performance; mejoras relevantes en conversión.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CV -->
+    <section id="cv" class="py-5 bg-body-tertiary">
+      <div class="container">
+        <h2 class="section-title h3 mb-3"><i class="bi bi-file-earmark-person"></i> CV</h2>
+        <p class="mb-3">Abre mi currículo en PDF.</p>
+        <div class="d-flex gap-2 align-items-center">
+          <a id="cvBtn" class="btn btn-gold d-none" href="cv.pdf" target="_blank" rel="noopener">
+            <i class="bi bi-file-earmark-text"></i> Abrir CV
+          </a>
+          <span id="cvNote" class="note">Agrega <code>cv.pdf</code> a la raíz del repositorio para activar el botón.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-5">
+      <div class="container">
+        <h2 class="section-title h3 mb-3"><i class="bi bi-envelope"></i> Contacto</h2>
+        <p class="mb-3">Correo: <span id="email" class="fw-semibold">glomelifong@gmail.com</span></p>
+        <div class="d-flex flex-wrap gap-2">
+          <a id="mailLink" class="btn btn-primary" href="mailto:glomelifong@gmail.com">
+            <i class="bi bi-send"></i> Enviar email
+          </a>
+          <button id="copyEmailBtn" class="btn btn-outline-secondary" type="button">
+            <i class="bi bi-clipboard"></i> Copiar email
+          </button>
+          <a class="btn btn-outline-secondary" href="https://github.com/giocondafong" target="_blank" rel="noopener" aria-label="GitHub">
+            <i class="bi bi-github"></i> GitHub
+          </a>
+          <a class="btn btn-outline-secondary" href="https://www.linkedin.com/in/gioconda-lomeli" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <i class="bi bi-linkedin"></i> LinkedIn
+          </a>
+          <a class="btn btn-outline-secondary" href="https://www.behance.net/GiocondaLomeli" target="_blank" rel="noopener" aria-label="Behance">
+            <i class="bi bi-behance"></i> Behance
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Edit Checklist -->
+    <section id="edit-checklist" class="py-5 bg-body-tertiary">
+      <div class="container">
+        <h2 class="section-title h3 mb-3"><i class="bi bi-check2-square"></i> Lista de edición</h2>
+        <ul class="mb-0">
+          <li>Subir <code>profile.jpg</code> y verificar que carga.</li>
+          <li>Colocar <code>cv.pdf</code> en la raíz del repositorio.</li>
+          <li>Revisar números de resultados en Proyectos.</li>
+          <li>Agregar más proyectos cuando sea necesario.</li>
+          <li>Actualizar enlaces de demo/código si existen.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-4">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-2">
+      <p class="mb-0 small">© <span id="year"></span> Gioconda Karely Lomelí Fong</p>
+      <p class="mb-0 small">Unofficial student page. “International Space University” named here for study use only.</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-random" crossorigin="anonymous"></script>
+
+  <script>
+    // ===== Year =====
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ===== Theme Toggle =====
+    (function(){
+      const btn = document.getElementById('themeToggle');
+      const root = document.documentElement; // <html>
+      const key = 'site-theme';
+      const saved = localStorage.getItem(key);
+      if(saved){ root.setAttribute('data-bs-theme', saved); }
+      btn.addEventListener('click', ()=>{
+        const current = root.getAttribute('data-bs-theme') || 'light';
+        const next = current === 'light' ? 'dark' : 'light';
+        root.setAttribute('data-bs-theme', next);
+        localStorage.setItem(key, next);
+      }, {passive:true});
+    })();
+
+    // ===== CV HEAD check =====
+    (function(){
+      const btn = document.getElementById('cvBtn');
+      const note = document.getElementById('cvNote');
+      // Try HEAD fetch; if ok, show button
+      fetch('cv.pdf', {method:'HEAD'}).then(res=>{
+        if(res.ok){
+          btn.classList.remove('d-none');
+          note.classList.add('d-none');
+        }
+      }).catch(()=>{/* fail silently */});
+    })();
+
+    // ===== Contact helpers =====
+    (function(){
+      const emailSpan = document.getElementById('email');
+      const mailLink = document.getElementById('mailLink');
+      const copyBtn = document.getElementById('copyEmailBtn');
+      const email = emailSpan.textContent.trim();
+      mailLink.href = 'mailto:' + email;
+
+      copyBtn.addEventListener('click', async ()=>{
+        try{
+          await navigator.clipboard.writeText(email);
+          const original = copyBtn.innerHTML;
+          copyBtn.innerHTML = '<i class="bi bi-clipboard-check"></i> Copiado';
+          setTimeout(()=> copyBtn.innerHTML = original, 1500);
+        }catch(e){
+          // Fallback: select + copy via prompt
+          window.prompt('Copia el email:', email);
+        }
+      });
+    })();
+
+    // ===== Hide empty project buttons (no "#") =====
+    (function(){
+      document.querySelectorAll('[data-demo],[data-code]').forEach(a=>{
+        const href = a.getAttribute('href');
+        if(!href || href === '#'){ a.classList.add('d-none'); }
+      });
+    })();
+
+    // ===== Respect reduced motion for anchor scroll (no extra JS if reduced) =====
+    // Using CSS smooth scroll; media query disables it when prefers-reduced-motion: reduce.
+  </script>
+</body>
+</html>
