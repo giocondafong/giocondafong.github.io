@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Destinos europeos económicos, espirituales y con nieve para Navidad y Año Nuevo, con presupuesto y plan diario.">
+<meta name="description" content="Destinos europeos económicos, espirituales y con nieve para Navidad y Año Nuevo, con precios y plan diario.">
 <title>Navidad peregrina 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
@@ -43,6 +43,24 @@ h2{font-size:clamp(26px,3vw,34px);margin-bottom:6px}
 .tabs button{font:700 16px "Source Sans 3",sans-serif;border:0;border-radius:9px;padding:10px 22px;min-height:44px;background:none;color:var(--ink);cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--pine);color:#fff}
 .snow{color:var(--pine);font-size:13px;letter-spacing:1px}
+.cheap{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,20em),1fr));gap:16px}
+.cc{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);color:inherit;font:inherit;text-align:left;padding:0;cursor:pointer}
+.cc:hover{border-color:var(--pine)}
+.cc .im{aspect-ratio:16/10;position:relative;overflow:hidden;display:block}
+.cc .rk{position:absolute;top:10px;left:10px;background:var(--pine);color:#fff;font-weight:700;font-size:14px;border-radius:8px;padding:3px 10px}
+.cc .tx{padding:12px 14px 14px;display:flex;flex-direction:column;gap:2px}
+.cc .tx b{font-size:17px;line-height:1.25}
+.cc .tx span{font-size:14px;color:var(--mute)}
+.cc .tx .big{font:700 26px/1.1 Cinzel,serif;color:var(--pine);margin-top:6px;white-space:nowrap}
+.ph{width:100%;aspect-ratio:16/8;border-radius:12px;overflow:hidden;margin-bottom:16px;position:relative}
+.ph svg,.im svg,.thumb svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.thumb{width:44px;height:44px;border-radius:8px;overflow:hidden;flex:none;position:relative}
+.nm{display:flex;gap:10px;align-items:center}
+.rows .row .nm>span{font-size:16px;color:var(--ink)}
+.brk{width:100%;border-collapse:collapse;font-size:15px;margin-bottom:16px}
+.brk th,.brk td{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left}
+.brk td.n,.brk th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.brk tr.sum td{font-weight:700;border-bottom:0}
 .sorts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .sorts button,.chip{font:600 15px "Source Sans 3",sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 16px;cursor:pointer;min-height:44px}
 .sorts button[aria-pressed=true]{background:var(--vio);color:#fff;border-color:var(--vio)}
@@ -64,7 +82,7 @@ h2{font-size:clamp(26px,3vw,34px);margin-bottom:6px}
 .calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;background:var(--vio2);border-radius:12px;padding:14px;margin-bottom:18px}
 .calc label{font-size:14px;color:var(--mute);display:block}
 .calc input{font:16px "Source Sans 3",sans-serif;width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
-.calc .tot b{display:block;font:700 28px/1.1 Cinzel,serif;color:var(--pine);white-space:nowrap}
+.calc .tot b{display:block;font:700 24px/1.15 Cinzel,serif;color:var(--pine);white-space:nowrap}
 ol.plan{list-style:none;padding:0;margin:0 0 16px;display:flex;flex-direction:column;gap:12px}
 ol.plan li{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:14px}
 ol.plan .d{font-weight:700;color:var(--vio);white-space:nowrap;min-width:5.2em}
@@ -99,7 +117,13 @@ footer{font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
   <div class="legend">Del martes 22 de diciembre de 2026 al viernes 1 de enero de 2027. En blanco, los días litúrgicos clave que conviene pasar en un santuario.</div>
 </div></header>
 
-<main class="band"><div class="wrap grid2">
+<section class="band" style="padding-bottom:0"><div class="wrap">
+  <h2>Lo más barato</h2>
+  <p class="lead">Los seis viajes más económicos de la lista. Precio total en destino por persona para los 11 días, sin vuelo ni forfait. Toca uno para ver su plan.</p>
+  <div class="cheap" id="cheap"></div>
+</div></section>
+
+<main class="band" id="comparar"><div class="wrap grid2">
   <section>
     <div class="tabs" role="tablist" aria-label="Tipo de viaje">
       <button role="tab" data-set="sp" aria-selected="true">Espiritual</button>
@@ -131,7 +155,8 @@ footer{font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
   </div>
 </div></section>
 
-<footer class="band"><div class="wrap">Precios orientativos en euros, calculados para temporada navideña con alojamiento económico; confírmalos al reservar. Horarios de celebraciones según la tradición habitual de cada santuario: verifícalos en su web oficial unas semanas antes.</div></footer>
+<footer class="band"><div class="wrap">Precios orientativos en euros, calculados para temporada navideña con alojamiento económico; confírmalos al reservar. Horarios de celebraciones según la tradición habitual de cada santuario: verifícalos en su web oficial unas semanas antes.
+Las ilustraciones de cada destino son propias de esta página.</div></footer>
 
 <script>
 {
@@ -220,6 +245,42 @@ const N=[
  save:"Cocina tú mismo en apartamentos o cabañas (los restaurantes son caros). Las auroras se ven gratis lejos de las luces de la ciudad.",
  warn:"El más caro de todos y con unas 2 horas de luz al día. Muchos sitios cierran el 25. Ropa térmica imprescindible."}
 ];
+// Desglose diario por persona: alojamiento (en habitación compartida o doble), comida, transporte local, entradas y actividades
+const B={pl:[[22,30],[15,18],[4,6],[4,6]],pt:[[28,35],[17,22],[6,8],[4,5]],ba:[[18,25],[11,16],[4,6],[2,3]],ro:[[18,22],[10,13],[5,7],[2,3]],
+ fr:[[15,30],[0,5],[3,3],[2,2]],es:[[12,25],[22,24],[6,6],[5,5]],gr:[[22,30],[18,22],[6,8],[4,5]],it:[[35,45],[22,28],[7,9],[6,8]],
+ zk:[[20,30],[15,20],[5,7],[5,8]],bg:[[25,38],[15,22],[5,8],[5,7]],jh:[[22,32],[13,20],[6,8],[4,5]],rb:[[18,28],[12,18],[5,8],[5,6]],
+ mz:[[45,60],[30,38],[8,12],[7,10]],ad:[[40,55],[28,38],[7,10],[5,7]],fi:[[60,95],[40,55],[12,20],[18,30]]};
+const BL=["Alojamiento","Comida","Transporte local","Entradas y actividades"];
+[...D,...N].forEach(d=>{const b=B[d.id];if(b){d.lo=b.reduce((s,x)=>s+x[0],0);d.hi=b.reduce((s,x)=>s+x[1],0)}});
+const SC={pl:["day","twin",0],pt:["dusk","tower",0],ba:["dusk","twin",0],ro:["snow","onion",1],fr:["dusk","low",0],es:["dusk","cath",0],gr:["day","cliff",0],it:["dusk","hill",0],
+ zk:["snow","wood",1],bg:["snow","onion",1],jh:["snow","lift",1],rb:["snow","onion",1],mz:["snow","twin",1],ad:["snow","lift",1],fi:["night","aurora",1]};
+const SKY={day:["#8fbbe3","#e9f2fb"],dusk:["#3e1f63","#e8955a"],snow:["#a9c1dc","#f1f5fa"],night:["#0b1230","#2b3f70"]};
+let scN=0;
+function scene(id){
+ const [sk,ty,sn]=SC[id]||SC.pl,u="g"+(scN++),K="#2a1f33",W="#f2b544",G=sn?"#dfe7f1":"#2f5d4a";
+ let s=4219+id.charCodeAt(0)*31+id.charCodeAt(1);const r=()=>(s=s*16807%2147483647)/2147483647;
+ const pine=(x,h)=>`<path d="M${x} ${165-h}l${h*.28} ${h*.45}h-${h*.12}l${h*.2} ${h*.4}h-${h*.36}v${h*.15}h-4v-${h*.15}h-${h*.36}l${h*.2}-${h*.4}h-${h*.12}z" fill="${sn?'#1f4a3a':'#24503f'}"/>`;
+ const spire=(x,y,w,h)=>`<path d="M${x} ${y}l${w/2} -${h}l${w/2} ${h}z" fill="${K}"/><path d="M${x+w/2} ${y-h-9}v8M${x+w/2-3} ${y-h-6}h6" stroke="${K}" stroke-width="1.6"/>`;
+ const win=(x,y)=>`<rect x="${x}" y="${y}" width="4" height="8" rx="2" fill="${W}"/>`;
+ const onion=(x,y,w)=>`<path d="M${x} ${y}c0-${w*.5} ${w*.5}-${w*.6} ${w*.5}-${w*1.1}c0 ${w*.5} ${w*.5} ${w*.6} ${w*.5} ${w*1.1}z" fill="${K}"/><path d="M${x+w/2} ${y-w*1.1}v-7M${x+w/2-3} ${y-w*1.1-4}h6" stroke="${K}" stroke-width="1.5"/>`;
+ let mt="",b="",fx="";
+ if(sn||ty==="cliff"){mt=`<path d="M-10 150L40 95L80 120L130 70L175 112L215 82L260 118L300 88L330 110V170H-10z" fill="${sn?'#c7d6e8':'#b9c7d6'}"/><path d="M-10 165L50 118L95 140L150 100L200 135L250 108L330 150V170H-10z" fill="${sn?'#8fa7c4':'#7f9a86'}"/>`+(sn?`<path d="M130 70l12 15l-8-2l-6 6l-5-7l-6 4zM215 82l10 12l-7-2l-5 5l-4-6l-5 3zM40 95l9 12l-6-1l-4 4l-4-5l-5 2z" fill="#fff"/>`:"");}
+ else if(ty==="hill")mt=`<path d="M-10 170C40 150 70 112 150 100S270 140 330 150V170z" fill="#5d7a4a"/>`;
+ if(ty==="twin")b=`<rect x="138" y="125" width="46" height="40" fill="${K}"/><path d="M136 125l25-18l25 18z" fill="${K}"/><rect x="124" y="92" width="16" height="73" fill="${K}"/><rect x="182" y="92" width="16" height="73" fill="${K}"/>${spire(122,92,20,26)}${spire(180,92,20,26)}${win(130,105)}${win(188,105)}<circle cx="161" cy="135" r="6" fill="${W}"/>${win(150,145)}${win(168,145)}`;
+ if(ty==="tower")b=`<rect x="105" y="128" width="78" height="37" fill="${K}"/><path d="M103 128l42-16l42 16z" fill="${K}"/><rect x="183" y="72" width="16" height="93" fill="${K}"/>${spire(181,72,20,22)}${win(189,85)}${[0,1,2,3,4].map(i=>win(115+i*13,142)).join('')}<path d="M40 165v-18h60v18" fill="none" stroke="${K}" stroke-width="3"/>${[0,1,2,3,4,5].map(i=>`<rect x="${42+i*11}" y="147" width="3" height="18" fill="${K}"/>`).join('')}`;
+ if(ty==="cath")b=`<rect x="136" y="118" width="50" height="47" fill="${K}"/><path d="M134 118l27-14l27 14z" fill="${K}"/>${[[120,80],[184,80]].map(([x,y])=>`<rect x="${x}" y="${y}" width="18" height="85" fill="${K}"/><rect x="${x+3}" y="${y-16}" width="12" height="16" fill="${K}"/>${spire(x+3,y-16,12,14)}${win(x+7,y+10)}${win(x+7,y-11)}`).join('')}<path d="M152 165v-16a9 9 0 0 1 18 0v16z" fill="${W}"/>`;
+ if(ty==="onion")b=`<rect x="120" y="128" width="84" height="37" fill="${id==='ro'?'#2f4f8f':K}"/><path d="M116 128l46-14l46 14z" fill="${K}"/><rect x="153" y="100" width="18" height="28" fill="${K}"/>${onion(151,100,22)}${onion(124,128,12)}${onion(188,128,12)}${win(160,110)}${[0,1,2,3].map(i=>win(130+i*20,143)).join('')}`+(id==='bg'?`<path d="M90 165v-30h20v30M214 165v-30h20v30" fill="${K}"/>`:'');
+ if(ty==="low")b=`<rect x="80" y="140" width="160" height="25" fill="${K}"/><path d="M76 140l84-12l84 12z" fill="${K}"/>${[0,1,2].map(i=>onion(110+i*9,128,7)).join('')}${[0,1,2,3,4,5,6,7].map(i=>win(95+i*18,148)).join('')}`;
+ if(ty==="cliff")b=`<path d="M70 165C68 120 78 80 96 70C112 64 120 90 118 165z" fill="#a08670"/><path d="M150 165C146 110 150 66 172 56C192 50 200 90 196 165z" fill="#8f765f"/><path d="M220 165C222 130 230 104 246 100C258 98 262 130 262 165z" fill="#a08670"/><rect x="160" y="44" width="26" height="14" fill="${K}"/><path d="M158 44l15-9l15 9z" fill="#9a3b2b"/>${win(170,47)}<rect x="88" y="60" width="16" height="10" fill="${K}"/><path d="M86 60l10-6l10 6z" fill="#9a3b2b"/>`;
+ if(ty==="hill")b=`${[[60,138,22,14],[86,130,20,14],[110,122,24,14],[200,128,22,14],[226,136,20,14]].map(([x,y,w,h])=>`<rect x="${x}" y="${y}" width="${w}" height="${h+8}" fill="#e7d3b0"/><path d="M${x-2} ${y}l${w/2+2}-6l${w/2+2} 6z" fill="#b85a3c"/>`).join('')}<rect x="132" y="88" width="64" height="26" fill="#efe2c6"/><path d="M128 88l36-12l36 12z" fill="#b85a3c"/>${[0,1,2,3,4].map(i=>`<path d="M${137+i*12} 114v-10a4 4 0 0 1 8 0v10z" fill="${K}"/>`).join('')}<rect x="196" y="62" width="12" height="52" fill="#efe2c6"/><path d="M194 62l8-10l8 10z" fill="#b85a3c"/>`;
+ if(ty==="wood")b=`<rect x="140" y="128" width="40" height="37" fill="#6b4226"/><path d="M132 130l28-36l28 36z" fill="#3b2416"/><path d="M132 130l28-36l28 36" fill="none" stroke="#fff" stroke-width="3"/><rect x="153" y="80" width="14" height="16" fill="#3b2416"/>${spire(152,80,16,18)}${win(158,140)}${win(148,140)}${win(168,140)}`+pine(90,46)+pine(112,34)+pine(215,50)+pine(240,38);
+ if(ty==="lift")b=`<path d="M20 160L300 60" stroke="${K}" stroke-width="1.4"/>${[0,1,2,3,4].map(i=>{const x=50+i*55,y=160-(x-20)*100/280;return `<path d="M${x} ${y}v10" stroke="${K}" stroke-width="1.2"/><rect x="${x-6}" y="${y+10}" width="12" height="7" rx="2" fill="${i%2?'#c8371e':'#2f4f8f'}"/>`}).join('')}<path d="M88 165v-62M236 165v-110" stroke="${K}" stroke-width="3"/>`+pine(40,40)+pine(62,30)+pine(150,44)+pine(176,34)+pine(270,42);
+ if(ty==="aurora"){fx=`<path d="M-10 70C60 30 120 90 190 50S290 40 330 20" stroke="#5cf0a8" stroke-width="18" fill="none" opacity=".45"/><path d="M-10 95C80 60 150 100 220 70S300 60 330 50" stroke="#7ef7c4" stroke-width="10" fill="none" opacity=".35"/>`;b=`<rect x="140" y="140" width="40" height="25" fill="#4a2e1d"/><path d="M134 142l26-18l26 18z" fill="#fff"/>${win(152,148)}${win(164,148)}`+pine(60,58)+pine(90,44)+pine(215,56)+pine(250,46)+pine(280,36);}
+ const flakes=sn?Array.from({length:40},()=>`<circle cx="${(r()*320).toFixed(1)}" cy="${(r()*160).toFixed(1)}" r="${(r()*1.6+.6).toFixed(1)}" fill="#fff" opacity=".85"/>`).join(''):'';
+ const stars=sk==="night"?Array.from({length:30},()=>`<circle cx="${(r()*320).toFixed(1)}" cy="${(r()*90).toFixed(1)}" r=".9" fill="#fff"/>`).join(''):'';
+ const sun=sk==="dusk"?`<circle cx="250" cy="120" r="22" fill="#f7c06a" opacity=".9"/>`:sk==="day"?`<circle cx="262" cy="40" r="14" fill="#fff6d8"/>`:"";
+ return `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${SKY[sk][0]}"/><stop offset="1" stop-color="${SKY[sk][1]}"/></linearGradient></defs><rect width="320" height="200" fill="url(#${u})"/>${stars}${sun}${fx}${mt}<rect x="-10" y="163" width="340" height="40" fill="${G}"/>${b}${flakes}</svg>`;
+}
 let set="sp",max=1;
 let sel="pl",sort="cost";
 const tmin=s=>parseFloat(s.replace('−','-'));
@@ -229,17 +290,23 @@ const rowsEl=document.getElementById('rows'),det=document.getElementById('detail
 function rows(){
  const S=set==="sn"?N:D;max=Math.max(...S.map(d=>d.hi));
  const L=[...S].sort(sort==="cost"?(a,b)=>a.lo-b.lo:sort==="spirit"?(a,b)=>b.sp-a.sp||a.lo-b.lo:set==="sn"?(a,b)=>b.sn-a.sn||a.lo-b.lo:(a,b)=>tmin(b.t)-tmin(a.t));
- rowsEl.innerHTML=L.map(d=>`<button class="row" role="option" data-id="${d.id}" aria-selected="${d.id===sel}"><span class="nm"><b>${d.n}</b><span>${d.c} · <span class="dots" aria-label="${d.sp} de 5">${'●'.repeat(d.sp)}</span>${d.sn?` <span class="snow" aria-label="nieve ${d.sn} de 5">${'❄'.repeat(d.sn)}</span>`:''}</span></span><span class="bar"><i style="left:${d.lo/max*100}%;width:${(d.hi-d.lo)/max*100}%;"></i><i style="left:0;width:${d.lo/max*100}%;opacity:.35"></i></span><span class="eur">${d.lo}–${d.hi} €/día</span></button>`).join('');
+ rowsEl.innerHTML=L.map(d=>`<button class="row" role="option" data-id="${d.id}" aria-selected="${d.id===sel}"><span class="nm"><span class="thumb">${scene(d.id)}</span><span><b>${d.n}</b><span>${d.c} ·<span class="dots" aria-label="${d.sp} de 5">${'●'.repeat(d.sp)}</span>${d.sn?` <span class="snow" aria-label="nieve ${d.sn} de 5">${'❄'.repeat(d.sn)}</span>`:''}</span></span></span><span class="bar"><i style="left:${d.lo/max*100}%;width:${(d.hi-d.lo)/max*100}%;"></i><i style="left:0;width:${d.lo/max*100}%;opacity:.35"></i></span><span class="eur">${d.lo}–${d.hi} €/día</span></button>`).join('');
 }
 let flight=150;
 try{const v=localStorage.getItem('np-flight');if(v)flight=+v||150}catch(e){}
 function detail(){
  const d=[...D,...N].find(x=>x.id===sel);
- det.innerHTML=`<h3>${d.n}</h3><div class="where">${d.c} · ${d.t} · llega por ${d.air}${d.ski?` · forfait ${d.ski[0]}–${d.ski[1]} €/día`:''}</div>
+ const b=B[d.id];
+ det.innerHTML=`<div class="ph" role="img" aria-label="Ilustración de ${d.n}">${scene(d.id)}</div>
+ <h3>${d.n}</h3><div class="where">${d.c} · ${d.t} · llega por ${d.air}${d.ski?` · forfait ${d.ski[0]}–${d.ski[1]} €/día`:''}</div>
  <div class="tags">${d.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
  <div class="calc"><div><label for="fl">Tu vuelo ida y vuelta (€)</label><input id="fl" type="number" min="0" step="10" inputmode="numeric" value="${flight}"></div>
  ${d.ski?`<div><label for="sk">Días de esquí</label><input id="sk" type="number" min="0" max="11" step="1" inputmode="numeric" value="${skiDays}"></div>`:''}
  <div class="tot"><span style="font-size:14px;color:var(--mute)">Total estimado, 11 días</span><b id="tot"></b><span style="font-size:13px;color:var(--mute)" id="totd"></span></div></div>
+ <div class="scroll"><table class="brk"><thead><tr><th>Precio por persona</th><th class="n">Por día</th><th class="n">11 días</th></tr></thead><tbody>
+ ${b.map((x,i)=>`<tr><td>${BL[i]}</td><td class="n">${rng(x)}</td><td class="n">${rng(x,11)}</td></tr>`).join('')}
+ ${d.ski?`<tr><td>Forfait de esquí (opcional)</td><td class="n">${rng(d.ski)}</td><td class="n">según días</td></tr>`:''}
+ <tr class="sum"><td>Total en destino</td><td class="n">${rng([d.lo,d.hi])}</td><td class="n">${rng([d.lo,d.hi],11)}</td></tr></tbody></table></div>
  <ol class="plan">${d.plan.map(([a,b])=>`<li><span class="d">${a} dic</span><span>${b}</span></li>`).join('').replace(/>(\d+)–1 dic</,'>$1 dic–1 ene<')}</ol>
  <p class="save"><b>Para ahorrar:</b> ${d.save}</p><p class="warn"><b>Ten en cuenta:</b> ${d.warn}</p>`;
  const upd=()=>{const f=Math.max(0,+document.getElementById('fl').value||0);flight=f;try{localStorage.setItem('np-flight',f)}catch(e){}
@@ -252,6 +319,11 @@ function detail(){
  upd();
 }
 let skiDays=5;
+function rng(x,m=1){return x[0]===x[1]?fmt(x[0]*m):`${x[0]*m}–${fmt(x[1]*m)}`}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const ALL=[...D.map(d=>({...d,set:"sp"})),...N.map(d=>({...d,set:"sn"}))].sort((a,b)=>a.lo-b.lo).slice(0,6);
+document.getElementById('cheap').innerHTML=ALL.map((d,i)=>`<button class="cc" data-id="${d.id}" data-set="${d.set}"><span class="im">${scene(d.id)}<span class="rk">${i+1}</span></span><span class="tx"><b>${d.n}</b><span>${d.c}${d.set==="sn"?" · con nieve":""}</span><span class="big">${fmt(d.lo*11)}</span><span>a ${fmt(d.hi*11)} · ${d.lo}–${d.hi} € al día</span></span></button>`).join('');
+document.getElementById('cheap').addEventListener('click',e=>{const c=e.target.closest('.cc');if(!c)return;if(set!==c.dataset.set)setTab(c.dataset.set);sel=c.dataset.id;rows();detail();document.getElementById(innerWidth<900?'detail':'comparar').scrollIntoView({behavior:'smooth',block:'start'})});
 const LEAD={sp:["Compara los destinos","Gasto diario en destino por persona: alojamiento sencillo (hostal, casa de peregrinos u hospedería), comida, transporte local y entradas. Toca un destino para ver su plan.","Más templado"],
  sn:["Navidad con nieve","Gasto diario en destino por persona sin forfait: alojamiento sencillo, comida y transporte local. Los copos (❄) indican lo segura que es la nieve a finales de diciembre. Toca un destino para ver su plan.","Nieve más segura"]};
 function setTab(s){set=s;const S=s==="sn"?N:D;sel=[...S].sort((a,b)=>a.lo-b.lo)[0].id;
