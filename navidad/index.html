@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Ocho destinos europeos económicos y espirituales para Navidad y Año Nuevo, con presupuesto y plan diario.">
+<meta name="description" content="Destinos europeos económicos, espirituales y con nieve para Navidad y Año Nuevo, con presupuesto y plan diario.">
 <title>Navidad peregrina 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
@@ -39,6 +39,10 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.08;letter-spacing:-.01em
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,3vw,40px);align-items:start}
 h2{font-size:clamp(26px,3vw,34px);margin-bottom:6px}
 .lead{color:var(--mute);margin:0 0 18px}
+.tabs{display:inline-flex;background:var(--vio2);border-radius:12px;padding:4px;gap:4px;margin-bottom:18px}
+.tabs button{font:700 16px "Source Sans 3",sans-serif;border:0;border-radius:9px;padding:10px 22px;min-height:44px;background:none;color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--pine);color:#fff}
+.snow{color:var(--pine);font-size:13px;letter-spacing:1px}
 .sorts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .sorts button,.chip{font:600 15px "Source Sans 3",sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 16px;cursor:pointer;min-height:44px}
 .sorts button[aria-pressed=true]{background:var(--vio);color:#fff;border-color:var(--vio)}
@@ -83,11 +87,11 @@ footer{font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
   <div class="sub">
     <div>
       <h1>Navidad peregrina<br>en Europa</h1>
-      <p>Ocho destinos baratos y con alma para vivir la Navidad y el Año Nuevo: santuarios, monasterios, misas de medianoche y comunidades de oración, con presupuesto diario y plan día a día.</p>
+      <p>Quince destinos baratos y con alma para la Navidad y el Año Nuevo: santuarios, monasterios y misas de medianoche, o montañas nevadas con una iglesia cerca. Con presupuesto diario y plan día a día.</p>
     </div>
     <div class="stat">
       <div><b>11 días</b>10 noches</div>
-      <div><b>8</b>destinos</div>
+      <div><b>15</b>destinos, 7 con nieve</div>
       <div><b id="hMin">35 €</b>desde, por día en destino</div>
     </div>
   </div>
@@ -97,12 +101,16 @@ footer{font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
 
 <main class="band"><div class="wrap grid2">
   <section>
-    <h2>Compara los destinos</h2>
-    <p class="lead">Gasto diario en destino por persona: alojamiento sencillo (hostal, casa de peregrinos u hospedería), comida, transporte local y entradas. Toca un destino para ver su plan.</p>
+    <div class="tabs" role="tablist" aria-label="Tipo de viaje">
+      <button role="tab" data-set="sp" aria-selected="true">Espiritual</button>
+      <button role="tab" data-set="sn" aria-selected="false">Nieve</button>
+    </div>
+    <h2 id="h2c">Compara los destinos</h2>
+    <p class="lead" id="lead">Gasto diario en destino por persona: alojamiento sencillo (hostal, casa de peregrinos u hospedería), comida, transporte local y entradas. Toca un destino para ver su plan.</p>
     <div class="sorts" role="group" aria-label="Ordenar">
       <button data-s="cost" aria-pressed="true">Más barato</button>
       <button data-s="spirit" aria-pressed="false">Más espiritual</button>
-      <button data-s="temp" aria-pressed="false">Más templado</button>
+      <button data-s="temp" aria-pressed="false" id="s3">Más templado</button>
     </div>
     <div class="rows" id="rows" role="listbox" aria-label="Destinos"></div>
     <p class="note">Las velas (<span style="color:var(--gold)">●</span>) indican la intensidad espiritual de la experiencia. Precios aproximados de temporada navideña; los vuelos no están incluidos y dependen de tu ciudad de salida.</p>
@@ -175,34 +183,85 @@ const D=[
  save:"Duerme en Asís (casas religiosas desde unos 40 €) y en Roma en conventos de las afueras. Muchos museos y basílicas son gratuitos.",
  warn:"El destino más caro de la lista: Roma sube mucho de precio en Nochevieja."}
 ];
-const max=Math.max(...D.map(d=>d.hi));
+const N=[
+{id:"zk",n:"Zakopane, montes Tatra",c:"Polonia",lo:45,hi:65,sp:4,sn:3,ski:[35,50],t:"−6 a 1 °C",air:"Cracovia (KRK) y bus de 2 h",
+ tags:["Tatras","Santuario de Krzeptówki","Cultura montañesa","Cracovia cerca"],
+ plan:[["22","Cracovia: casco antiguo y mercado navideño; bus a Zakopane por la tarde."],["23","Funicular a Gubałówka y paseo por la calle Krupówki."],["24","Cena de Wigilia y Pasterka (Misa de medianoche) con trajes montañeses y música de los górale."],["25–26","Santuario de Nuestra Señora de Fátima en Krzeptówki y capilla de madera de Jaszczurówka."],["27–29","Esquí en Kasprowy Wierch o Białka Tatrzańska; o raquetas hasta el lago Morskie Oko (también en trineo de caballos)."],["30","Baños termales de Chochołów o Bukovina."],["31–1","Nochevieja en la montaña y Misa de Año Nuevo; vuelta a Cracovia."]],
+ save:"Las casas de huéspedes (pokoje gościnne) con desayuno cuestan 25–40 € la noche. Białka Tatrzańska suele ser más barata y con más nieve artificial que Kasprowy.",
+ warn:"La nieve natural a finales de diciembre varía según el año; las pistas dependen de cañones. Atascos en la carretera Cracovia–Zakopane en fiestas."},
+{id:"bg",n:"Bansko y Rila",c:"Bulgaria",lo:50,hi:75,sp:4,sn:4,ski:[55,70],t:"−5 a 4 °C",air:"Sofía (SOF) y traslado de 2,5 h",
+ tags:["Esquí barato","Monasterio de Rila","Termas","Fiesta de los kukeri"],
+ plan:[["22","Sofía: catedral Alexander Nevski e iglesia de Boyana; traslado a Bansko."],["23","Casco antiguo de Bansko e iglesia de la Santísima Trinidad."],["24–25","Nochebuena y Navidad ortodoxas (el rito búlgaro las celebra el 24 y el 25) en Bansko."],["26–29","Esquí en Todorka; por la tarde, aguas termales de Dobrinishte."],["30","Monasterio de Rila (UNESCO): frescos, vísperas y, si quieres, una noche en sus celdas para huéspedes."],["31–1","Nochevieja en la plaza de Bansko; el 1 de enero, desfile de los kukeri (máscaras contra los malos espíritus) en Razlog."]],
+ save:"Comprar forfait de varios días y alquiler de equipo en tiendas del pueblo (no en la góndola) ahorra un 20–30 %. Taberna (mehana) con cena completa por 12–18 €.",
+ warn:"Fila larga en la góndola de Bansko por la mañana; llega antes de las 8:30. Bulgaria ya usa el euro: confírmalo al pagar."},
+{id:"jh",n:"Jahorina y Sarajevo",c:"Bosnia y Herzegovina",lo:45,hi:65,sp:3,sn:4,ski:[30,40],t:"−7 a 0 °C",air:"Sarajevo (SJJ), a 30 km de las pistas",
+ tags:["Pistas olímpicas de 1984","Forfait más barato","Ciudad de cuatro credos","Medjugorje a 2,5 h"],
+ plan:[["22–23","Sarajevo: Baščaršija, catedral del Sagrado Corazón, mezquita de Gazi Husrev-beg, iglesia ortodoxa antigua y sinagoga."],["24–25","Misa de Nochebuena y Navidad en la catedral católica."],["26–29","Esquí en Jahorina, sede de los Juegos Olímpicos de 1984; alojamiento en la montaña o subida diaria en bus."],["30–31","Opción: bajar a Medjugorje (unas 2,5 h) para la vigilia de fin de año."],["1","Vuelta a Sarajevo y teleférico del Trebević con vistas a la ciudad nevada."]],
+ save:"El forfait de Jahorina es de los más baratos de Europa. Comer ćevapi o burek cuesta 4–8 €. Bjelašnica, al lado, es aún más económica.",
+ warn:"No es país de la UE: revisa visado y seguro. La contaminación del aire en Sarajevo es alta en invierno."},
+{id:"rb",n:"Poiana Brașov y Sinaia",c:"Rumanía",lo:40,hi:60,sp:4,sn:3,ski:[35,50],t:"−6 a 2 °C",air:"Bucarest (OTP) y tren a Brașov de 2,5 h",
+ tags:["Cárpatos","Monasterio de Sinaia","Colinde","Castillos"],
+ plan:[["22–23","Brașov: Iglesia Negra, plaza del Consejo y mercado navideño."],["24","Villancicos (colinde) por las casas y Vísperas de Nochebuena."],["25","Divina Liturgia de Navidad en la iglesia de San Nicolás de Schei, en Brașov."],["26–28","Esquí en Poiana Brașov, a 12 km de la ciudad."],["29","Sinaia: monasterio del siglo XVII y castillo de Peleș."],["30","Castillo de Bran e iglesia fortificada de Prejmer (UNESCO)."],["31–1","Nochevieja en Brașov y Año Nuevo con las tradiciones del oso y la cabra."]],
+ save:"Duerme en Brașov (30–45 €) y sube en bus urbano a Poiana: es mucho más barato que alojarte en la estación.",
+ warn:"Estación de altitud media: la nieve a finales de diciembre no está asegurada. Peleș cierra algunos días por semana en invierno."},
+{id:"mz",n:"Mariazell y Viena",c:"Austria",lo:90,hi:120,sp:5,sn:4,ski:[40,50],t:"−6 a 1 °C",air:"Viena (VIE) y tren de 2,5–3 h",
+ tags:["Gran santuario mariano","Tren de montaña","Alpes","Navidad austríaca"],
+ plan:[["22–23","Viena: catedral de San Esteban y mercados navideños."],["24","Tren de vía estrecha Mariazellerbahn por los Alpes; Misa de Nochebuena en la basílica de Mariazell."],["25–26","Basílica y Virgen de la Gracia (Magna Mater Austriae), con peregrinos de toda Europa central."],["27–29","Esquí suave o trineo en Bürgeralpe; paseo con raquetas alrededor del lago Erlaufsee."],["30","Vuelta a Viena."],["31–1","Nochevieja en el Silvesterpfad y la campana Pummerin a medianoche; Misa de Año Nuevo en San Esteban."]],
+ save:"Las casas parroquiales y los Gasthöfe de Mariazell cuestan bastante menos que Viena. Billete de tren de ÖBB con tarifa Sparschiene desde unos 20 €.",
+ warn:"El más caro de los destinos europeos de la lista. Bürgeralpe es una estación pequeña: no es para esquiadores expertos."},
+{id:"ad",n:"Andorra",c:"Andorra",lo:80,hi:110,sp:3,sn:5,ski:[60,75],t:"−5 a 5 °C",air:"Barcelona (BCN) o Toulouse (TLS) y bus de 3 h",
+ tags:["Grandvalira","Nieve casi segura","Iglesias románicas","Montserrat de camino"],
+ plan:[["22","Llegada a Barcelona; parada en Montserrat y la Moreneta."],["23","Bus a Andorra; iglesias románicas de Sant Joan de Caselles y Santa Coloma."],["24–25","Misa de Nochebuena en el santuario de Meritxell, patrona de Andorra."],["26–30","Esquí en Grandvalira o Pal-Arinsal; un día de descanso en el spa termal de Caldea."],["31–1","Nochevieja en Andorra la Vella; vuelta a Barcelona el 1 de enero."]],
+ save:"Alójate en Encamp o La Massana (más barato que Pas de la Casa) y compra el forfait por internet con antelación.",
+ warn:"Muy concurrido en estas fechas; pistas y carreteras llenas el 26–30. No es país de la UE: revisa tu roaming."},
+{id:"fi",n:"Rovaniemi, Laponia",c:"Finlandia",lo:130,hi:200,sp:2,sn:5,ski:[40,50],t:"−15 a −5 °C",air:"Rovaniemi (RVN)",
+ tags:["Auroras boreales","Noche polar","Bosque nevado","Sauna"],
+ plan:[["22–23","Arktikum (museo del Ártico) y paseo por el río Kemijoki helado."],["24","Oficio de Navidad en la iglesia de Rovaniemi y cena finlandesa."],["25–27","Caza de auroras, raquetas por el bosque y esquí de fondo en Ounasvaara."],["28–29","Cañón helado de Korouoma con sus cascadas de hielo."],["30","Sauna tradicional y baño en hielo."],["31–1","Nochevieja con fuegos artificiales sobre la nieve."]],
+ save:"Cocina tú mismo en apartamentos o cabañas (los restaurantes son caros). Las auroras se ven gratis lejos de las luces de la ciudad.",
+ warn:"El más caro de todos y con unas 2 horas de luz al día. Muchos sitios cierran el 25. Ropa térmica imprescindible."}
+];
+let set="sp",max=1;
 let sel="pl",sort="cost";
 const tmin=s=>parseFloat(s.replace('−','-'));
 const fmt=n=>n.toLocaleString('es-ES')+' €';
-document.getElementById('hMin').textContent=fmt(Math.min(...D.map(d=>d.lo)));
+document.getElementById('hMin').textContent=fmt(Math.min(...D.map(d=>d.lo),...N.map(d=>d.lo)));
 const rowsEl=document.getElementById('rows'),det=document.getElementById('detail');
 function rows(){
- const L=[...D].sort(sort==="cost"?(a,b)=>a.lo-b.lo:sort==="spirit"?(a,b)=>b.sp-a.sp||a.lo-b.lo:(a,b)=>tmin(b.t)-tmin(a.t));
- rowsEl.innerHTML=L.map(d=>`<button class="row" role="option" data-id="${d.id}" aria-selected="${d.id===sel}"><span class="nm"><b>${d.n}</b><span>${d.c} · <span class="dots" aria-label="${d.sp} de 5">${'●'.repeat(d.sp)}</span></span></span><span class="bar"><i style="left:${d.lo/max*100}%;width:${(d.hi-d.lo)/max*100}%;"></i><i style="left:0;width:${d.lo/max*100}%;opacity:.35"></i></span><span class="eur">${d.lo}–${d.hi} €/día</span></button>`).join('');
+ const S=set==="sn"?N:D;max=Math.max(...S.map(d=>d.hi));
+ const L=[...S].sort(sort==="cost"?(a,b)=>a.lo-b.lo:sort==="spirit"?(a,b)=>b.sp-a.sp||a.lo-b.lo:set==="sn"?(a,b)=>b.sn-a.sn||a.lo-b.lo:(a,b)=>tmin(b.t)-tmin(a.t));
+ rowsEl.innerHTML=L.map(d=>`<button class="row" role="option" data-id="${d.id}" aria-selected="${d.id===sel}"><span class="nm"><b>${d.n}</b><span>${d.c} · <span class="dots" aria-label="${d.sp} de 5">${'●'.repeat(d.sp)}</span>${d.sn?` <span class="snow" aria-label="nieve ${d.sn} de 5">${'❄'.repeat(d.sn)}</span>`:''}</span></span><span class="bar"><i style="left:${d.lo/max*100}%;width:${(d.hi-d.lo)/max*100}%;"></i><i style="left:0;width:${d.lo/max*100}%;opacity:.35"></i></span><span class="eur">${d.lo}–${d.hi} €/día</span></button>`).join('');
 }
 let flight=150;
 try{const v=localStorage.getItem('np-flight');if(v)flight=+v||150}catch(e){}
 function detail(){
- const d=D.find(x=>x.id===sel);
- det.innerHTML=`<h3>${d.n}</h3><div class="where">${d.c} · ${d.t} · llega por ${d.air}</div>
+ const d=[...D,...N].find(x=>x.id===sel);
+ det.innerHTML=`<h3>${d.n}</h3><div class="where">${d.c} · ${d.t} · llega por ${d.air}${d.ski?` · forfait ${d.ski[0]}–${d.ski[1]} €/día`:''}</div>
  <div class="tags">${d.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
  <div class="calc"><div><label for="fl">Tu vuelo ida y vuelta (€)</label><input id="fl" type="number" min="0" step="10" inputmode="numeric" value="${flight}"></div>
+ ${d.ski?`<div><label for="sk">Días de esquí</label><input id="sk" type="number" min="0" max="11" step="1" inputmode="numeric" value="${skiDays}"></div>`:''}
  <div class="tot"><span style="font-size:14px;color:var(--mute)">Total estimado, 11 días</span><b id="tot"></b><span style="font-size:13px;color:var(--mute)" id="totd"></span></div></div>
  <ol class="plan">${d.plan.map(([a,b])=>`<li><span class="d">${a} dic</span><span>${b}</span></li>`).join('').replace(/>(\d+)–1 dic</,'>$1 dic–1 ene<')}</ol>
  <p class="save"><b>Para ahorrar:</b> ${d.save}</p><p class="warn"><b>Ten en cuenta:</b> ${d.warn}</p>`;
  const upd=()=>{const f=Math.max(0,+document.getElementById('fl').value||0);flight=f;try{localStorage.setItem('np-flight',f)}catch(e){}
-  document.getElementById('tot').textContent=`${fmt(d.lo*11+f)} – ${fmt(d.hi*11+f)}`;
-  document.getElementById('totd').textContent=`${fmt(d.lo*11)}–${fmt(d.hi*11)} en destino + ${fmt(f)} de vuelo`;};
- document.getElementById('fl').addEventListener('input',upd);upd();
+  const sk=document.getElementById('sk');let k=0;if(sk){k=Math.min(11,Math.max(0,Math.round(+sk.value||0)));skiDays=k}
+  const s0=d.ski?d.ski[0]*k:0,s1=d.ski?d.ski[1]*k:0;
+  document.getElementById('tot').textContent=`${fmt(d.lo*11+f+s0)} – ${fmt(d.hi*11+f+s1)}`;
+  document.getElementById('totd').textContent=`${fmt(d.lo*11)}–${fmt(d.hi*11)} en destino + ${fmt(f)} de vuelo`+(d.ski&&k?` + ${fmt(s0)}–${fmt(s1)} de forfait (${k} días)`:'');};
+ document.getElementById('fl').addEventListener('input',upd);
+ const skEl=document.getElementById('sk');if(skEl)skEl.addEventListener('input',upd);
+ upd();
 }
+let skiDays=5;
+const LEAD={sp:["Compara los destinos","Gasto diario en destino por persona: alojamiento sencillo (hostal, casa de peregrinos u hospedería), comida, transporte local y entradas. Toca un destino para ver su plan.","Más templado"],
+ sn:["Navidad con nieve","Gasto diario en destino por persona sin forfait: alojamiento sencillo, comida y transporte local. Los copos (❄) indican lo segura que es la nieve a finales de diciembre. Toca un destino para ver su plan.","Nieve más segura"]};
+function setTab(s){set=s;const S=s==="sn"?N:D;sel=[...S].sort((a,b)=>a.lo-b.lo)[0].id;
+ document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.set===s));
+ document.getElementById('h2c').textContent=LEAD[s][0];document.getElementById('lead').textContent=LEAD[s][1];document.getElementById('s3').textContent=LEAD[s][2];
+ rows();detail();}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{setTab(b.dataset.set);try{history.replaceState(null,'',b.dataset.set==='sn'?'#nieve':'#')}catch(e){}}));
 rowsEl.addEventListener('click',e=>{const b=e.target.closest('.row');if(!b)return;sel=b.dataset.id;rows();detail();if(innerWidth<900)det.scrollIntoView({behavior:'smooth',block:'start'})});
 document.querySelectorAll('.sorts button').forEach(b=>b.addEventListener('click',()=>{sort=b.dataset.s;document.querySelectorAll('.sorts button').forEach(x=>x.setAttribute('aria-pressed',x===b));rows()}));
-rows();detail();
+if(location.hash==='#nieve')setTab('sn');else{rows();detail();}
 }
 </script>
 </body>
